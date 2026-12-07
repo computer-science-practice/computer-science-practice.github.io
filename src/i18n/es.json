@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "title": "Computer Science Practice — Material de refuerzo para Ingeniería Informática",
+    "description": "Temario, conceptos, resúmenes y ejercicios interactivos de las asignaturas del Grado en Ingeniería Informática."
+  },
+  "nav": {
+    "label": "Navegación principal",
+    "subjects": "Asignaturas",
+    "team": "Equipo",
+    "language": "English",
+    "languageLabel": "Ver la portada en inglés"
+  },
+  "hero": {
+    "subtitle": "Material de refuerzo para Ingeniería Informática",
+    "lead": "Temario, conceptos, resúmenes y ejercicios interactivos de las asignaturas del Grado en Ingeniería Informática, explicados con calma y pensados para practicar."
+  },
+  "subjects": {
+    "title": "Asignaturas",
+    "empty": "Las primeras asignaturas están en preparación.",
+    "open": "Entrar en"
+  },
+  "structure": {
+    "title": "Cómo está organizada cada asignatura",
+    "intro": "Todas las asignaturas comparten las mismas cinco secciones, así que siempre sabes dónde buscar.",
+    "sections": {
+      "temario": "La explicación completa de cada tema.",
+      "conceptos": "Una ficha por concepto. Desde cualquier texto, un clic te recuerda qué significa.",
+      "resumen": "Cada tema condensado, para repasar.",
+      "ejercicios": "Ejercicios interactivos que se corrigen al momento.",
+      "recursos": "Vídeos, apuntes abiertos y herramientas externas."
+    }
+  },
+  "audience": {
+    "title": "Para quién es",
+    "text": "El contenido sigue los planes de estudio del Grado en Ingeniería Informática de las universidades españolas. Cada universidad imparte las asignaturas en cursos distintos, así que aquí se organizan solo por su nombre."
+  },
+  "team": {
+    "title": "Equipo del proyecto",
+    "intro": "Las personas que crean y mantienen Computer Science Practice.",
+    "close": "Cerrar"
+  },
+  "footer": {
+    "team": "Equipo del proyecto",
+    "github": "Código fuente en GitHub"
+  }
+}

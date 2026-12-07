@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "title": "Computer Science Practice — Study material for Computer Engineering",
+    "description": "Lessons, concepts, summaries and interactive exercises for the subjects of the Computer Engineering degree."
+  },
+  "nav": {
+    "label": "Main navigation",
+    "subjects": "Subjects",
+    "team": "Team",
+    "language": "Español",
+    "languageLabel": "View the home page in Spanish"
+  },
+  "hero": {
+    "subtitle": "Study material for Computer Engineering",
+    "lead": "Lessons, concepts, summaries and interactive exercises for the subjects of the Computer Engineering degree, explained step by step and designed for practice."
+  },
+  "subjects": {
+    "title": "Subjects",
+    "empty": "The first subjects are being prepared.",
+    "open": "Go to"
+  },
+  "structure": {
+    "title": "How each subject is organised",
+    "intro": "Every subject shares the same five sections, so you always know where to look.",
+    "sections": {
+      "temario": "A full explanation of each topic.",
+      "conceptos": "One card per concept. From any text, one click reminds you what it means.",
+      "resumen": "Each topic condensed, for review.",
+      "ejercicios": "Interactive exercises with instant feedback.",
+      "recursos": "Videos, open notes and external tools."
+    }
+  },
+  "audience": {
+    "title": "Who it is for",
+    "text": "The content follows the Computer Engineering degree curricula of Spanish universities. Each university teaches subjects in different years, so here they are organised by name only."
+  },
+  "team": {
+    "title": "Project team",
+    "intro": "The people who create and maintain Computer Science Practice.",
+    "close": "Close"
+  },
+  "footer": {
+    "team": "Project team",
+    "github": "Source code on GitHub"
+  }
+}

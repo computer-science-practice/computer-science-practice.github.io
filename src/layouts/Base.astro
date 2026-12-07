@@ -1,0 +1,33 @@
+---
+import { PROJECT_NAME } from '@computer-science-practice/toolkit/project';
+import '../styles/global.css';
+import { texts, type Lang } from '../lib/i18n';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = texts[lang];
+const alternates = (['es', 'en'] as const).map((code) => ({
+	code,
+	href: new URL(code === 'es' ? '/' : `/${code}/`, Astro.site).href,
+}));
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{t.meta.title}</title>
+		<meta name="description" content={t.meta.description} />
+		<meta name="application-name" content={PROJECT_NAME} />
+		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+		{alternates.map(({ code, href }) => <link rel="alternate" hreflang={code} href={href} />)}
+		<link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
