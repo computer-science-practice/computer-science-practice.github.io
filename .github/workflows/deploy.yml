@@ -1,0 +1,22 @@
+# Despliega la portada en GitHub Pages con el flujo común de toolkit.
+# Se regenera también cada día, para recoger las asignaturas publicadas desde el último despliegue.
+name: Desplegar
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * *'
+  repository_dispatch:
+    types: [asignatura-publicada]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    uses: computer-science-practice/toolkit/.github/workflows/deploy.yml@main
+    secrets: inherit
