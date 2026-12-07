@@ -1,0 +1,123 @@
+---
+// Ventana emergente con el equipo. Se abre con el ancla #equipo, también desde las asignaturas.
+import { TEAM_ANCHOR } from '@computer-science-practice/toolkit/project';
+import team from '../data/equipo.json';
+import { texts, type Lang } from '../lib/i18n';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = texts[lang].team;
+---
+
+<dialog id={TEAM_ANCHOR} class="team" aria-labelledby="team-title">
+	<div class="team-header">
+		<h2 id="team-title">{t.title}</h2>
+		<a class="team-close" href="#" data-close aria-label={t.close}>×</a>
+	</div>
+	<p>{t.intro}</p>
+	<ul>
+		{
+			team.map((person) => (
+				<li>
+					<a href={`https://github.com/${person.github}`}>{person.name}</a>
+					<span>{person.role[lang]}</span>
+				</li>
+			))
+		}
+	</ul>
+</dialog>
+
+<script>
+	import { TEAM_ANCHOR } from '@computer-science-practice/toolkit/project';
+
+	const dialog = document.getElementById(TEAM_ANCHOR) as HTMLDialogElement;
+
+	function sync() {
+		if (location.hash === `#${TEAM_ANCHOR}`) {
+			if (!dialog.open) dialog.showModal();
+		} else if (dialog.open) {
+			dialog.close();
+		}
+	}
+
+	// Al cerrar (Escape, botón o clic fuera), se quita el ancla de la dirección.
+	dialog.addEventListener('close', () => {
+		if (location.hash === `#${TEAM_ANCHOR}`) {
+			history.replaceState(null, '', location.pathname + location.search);
+		}
+	});
+	dialog.addEventListener('click', (event) => {
+		if (event.target === dialog) dialog.close();
+	});
+	dialog.querySelector('[data-close]')?.addEventListener('click', (event) => {
+		event.preventDefault();
+		dialog.close();
+	});
+
+	window.addEventListener('hashchange', sync);
+	sync();
+</script>
+
+<style>
+	.team {
+		width: min(100% - 2rem, 28rem);
+		padding: 1.5rem;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--surface);
+		color: var(--text);
+	}
+
+	/* Sin JavaScript, el ancla también muestra el equipo. */
+	.team:target {
+		display: block;
+		position: fixed;
+		inset: 10vh 0 auto;
+		margin-inline: auto;
+	}
+
+	.team::backdrop {
+		background: rgb(0 0 0 / 0.5);
+	}
+
+	.team-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: 1.25rem;
+	}
+
+	.team-close {
+		font-size: 1.75rem;
+		line-height: 1;
+		text-decoration: none;
+		color: var(--muted);
+		padding: 0 0.25rem;
+	}
+
+	ul {
+		margin: 1rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: flex;
+		flex-direction: column;
+		padding: 0.75rem 0;
+		border-top: 1px solid var(--border);
+	}
+
+	li span {
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+</style>
