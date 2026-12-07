@@ -13,70 +13,74 @@ const t = texts[lang].team;
 ---
 
 <dialog id={TEAM_ANCHOR} class="team" aria-labelledby="team-title">
-	<div class="team-header">
-		<h2 id="team-title">{t.title}</h2>
-		<a class="team-close" href="#" data-close aria-label={t.close}>×</a>
+	<div class="team-body">
+		<div class="team-header">
+			<h2 id="team-title">{t.title}</h2>
+			<button class="team-close" type="button" data-close aria-label={t.close}>×</button>
+		</div>
+		<p>{t.intro}</p>
+		<ul>
+			{
+				team.map((person) => (
+					<li>
+						<a href={`https://github.com/${person.github}`}>{person.name}</a>
+						<span>{person.role[lang]}</span>
+					</li>
+				))
+			}
+		</ul>
 	</div>
-	<p>{t.intro}</p>
-	<ul>
-		{
-			team.map((person) => (
-				<li>
-					<a href={`https://github.com/${person.github}`}>{person.name}</a>
-					<span>{person.role[lang]}</span>
-				</li>
-			))
-		}
-	</ul>
 </dialog>
 
 <script>
 	import { TEAM_ANCHOR } from '@computer-science-practice/toolkit/project';
 
 	const dialog = document.getElementById(TEAM_ANCHOR) as HTMLDialogElement;
+	const hash = `#${TEAM_ANCHOR}`;
 
-	function sync() {
-		if (location.hash === `#${TEAM_ANCHOR}`) {
-			if (!dialog.open) dialog.showModal();
-		} else if (dialog.open) {
-			dialog.close();
-		}
+	function open() {
+		if (!dialog.open) dialog.showModal();
 	}
 
-	// Al cerrar (Escape, botón o clic fuera), se quita el ancla de la dirección.
-	dialog.addEventListener('close', () => {
-		if (location.hash === `#${TEAM_ANCHOR}`) {
-			history.replaceState(null, '', location.pathname + location.search);
-		}
+	// Llegada con /#equipo (p. ej. desde una asignatura): se abre y se limpia la dirección,
+	// para que los enlaces vuelvan a funcionar después de cerrar.
+	function openFromHash() {
+		if (location.hash !== hash) return;
+		history.replaceState(null, '', location.pathname + location.search);
+		open();
+	}
+
+	// Los enlaces de la página abren la ventana sin tocar la dirección.
+	document.querySelectorAll<HTMLAnchorElement>(`a[href="${hash}"]`).forEach((link) => {
+		link.addEventListener('click', (event) => {
+			event.preventDefault();
+			open();
+		});
 	});
+
+	// Se cierra con el botón, con Escape (nativo del navegador) o con un clic fuera.
+	dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
 	dialog.addEventListener('click', (event) => {
 		if (event.target === dialog) dialog.close();
 	});
-	dialog.querySelector('[data-close]')?.addEventListener('click', (event) => {
-		event.preventDefault();
-		dialog.close();
-	});
 
-	window.addEventListener('hashchange', sync);
-	sync();
+	window.addEventListener('hashchange', openFromHash);
+	openFromHash();
 </script>
 
 <style>
 	.team {
 		width: min(100% - 2rem, 28rem);
-		padding: 1.5rem;
+		padding: 0;
 		border: 1px solid var(--border);
 		border-radius: var(--radius);
 		background: var(--surface);
 		color: var(--text);
 	}
 
-	/* Sin JavaScript, el ancla también muestra el equipo. */
-	.team:target {
-		display: block;
-		position: fixed;
-		inset: 10vh 0 auto;
-		margin-inline: auto;
+	/* El relleno va dentro: así un clic en el borde interior no cuenta como clic fuera. */
+	.team-body {
+		padding: 1.5rem;
 	}
 
 	.team::backdrop {
@@ -96,11 +100,18 @@ const t = texts[lang].team;
 	}
 
 	.team-close {
+		font: inherit;
 		font-size: 1.75rem;
 		line-height: 1;
-		text-decoration: none;
 		color: var(--muted);
+		background: none;
+		border: 0;
 		padding: 0 0.25rem;
+		cursor: pointer;
+	}
+
+	.team-close:hover {
+		color: var(--text);
 	}
 
 	ul {
