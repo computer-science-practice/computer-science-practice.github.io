@@ -19,17 +19,6 @@
     "empty": "The first subjects are being prepared.",
     "open": "Go to"
   },
-  "structure": {
-    "title": "How each subject is organised",
-    "intro": "Every subject shares the same five sections, so you always know where to look.",
-    "sections": {
-      "temario": "A full explanation of each topic.",
-      "conceptos": "One card per concept. From any text, one click reminds you what it means.",
-      "resumen": "Each topic condensed, for review.",
-      "ejercicios": "Interactive exercises with instant feedback.",
-      "recursos": "Videos, open notes and external tools."
-    }
-  },
   "audience": {
     "title": "Who it is for",
     "text": "The content follows the Computer Engineering degree curricula of Spanish universities. Each university teaches subjects in different years, so here they are organised by name only."

@@ -3,11 +3,10 @@
 import {
 	GITHUB_ORG,
 	PROJECT_NAME,
-	SECTIONS,
 	TEAM_ANCHOR,
 } from '@computer-science-practice/toolkit/project';
 import Base from '../layouts/Base.astro';
-import { localePrefix, texts, toolkitTexts, type Lang } from '../lib/i18n';
+import { localePrefix, texts, type Lang } from '../lib/i18n';
 import { getSubjects } from '../lib/subjects';
 import TeamDialog from './TeamDialog.astro';
 
@@ -26,11 +25,6 @@ const subjects = (await getSubjects())
 		href: lang === 'es' ? subject.url : `${subject.url}${lang}/`,
 	}))
 	.sort((a, b) => a.name.localeCompare(b.name, lang));
-
-const sections = SECTIONS.map((section) => ({
-	name: toolkitTexts[lang][`csp.section.${section}`],
-	description: t.structure.sections[section],
-}));
 ---
 
 <Base lang={lang}>
@@ -76,21 +70,6 @@ const sections = SECTIONS.map((section) => ({
 					</ul>
 				)
 			}
-		</section>
-
-		<section class="container block" aria-labelledby="estructura-title">
-			<h2 id="estructura-title">{t.structure.title}</h2>
-			<p>{t.structure.intro}</p>
-			<dl class="sections">
-				{
-					sections.map((section) => (
-						<div>
-							<dt>{section.name}</dt>
-							<dd>{section.description}</dd>
-						</div>
-					))
-				}
-			</dl>
 		</section>
 
 		<section class="container block" aria-labelledby="publico-title">
@@ -215,28 +194,6 @@ const sections = SECTIONS.map((section) => ({
 
 	.card p {
 		margin: 0.5rem 0 0;
-		color: var(--muted);
-	}
-
-	.sections {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-		gap: 1rem;
-		margin: 1.5rem 0 0;
-	}
-
-	.sections div {
-		padding: 1rem 1.25rem;
-		border-left: 3px solid var(--accent);
-		background: var(--surface);
-	}
-
-	.sections dt {
-		font-weight: 700;
-	}
-
-	.sections dd {
-		margin: 0.25rem 0 0;
 		color: var(--muted);
 	}
 </style>
