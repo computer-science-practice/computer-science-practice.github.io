@@ -1,13 +1,11 @@
 ---
 // Portada: la misma plantilla para los dos idiomas; solo cambian los textos.
-import {
-	GITHUB_ORG,
-	PROJECT_NAME,
-	TEAM_ANCHOR,
-} from '@computer-science-practice/toolkit/project';
+import { PROJECT_NAME } from '@computer-science-practice/toolkit/project';
 import Base from '../layouts/Base.astro';
-import { localePrefix, texts, type Lang } from '../lib/i18n';
+import { texts, type Lang } from '../lib/i18n';
 import { getSubjects } from '../lib/subjects';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
 import TeamDialog from './TeamDialog.astro';
 
 interface Props {
@@ -16,7 +14,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = texts[lang];
-const other: Lang = lang === 'es' ? 'en' : 'es';
 
 const subjects = (await getSubjects())
 	.map((subject) => ({
@@ -30,18 +27,7 @@ const subjects = (await getSubjects())
 <Base lang={lang}>
 	<a class="skip-link" href="#contenido">{t.nav.subjects}</a>
 
-	<header class="site-header">
-		<div class="container bar">
-			<a class="brand" href={`${localePrefix(lang)}/`} translate="no">{PROJECT_NAME}</a>
-			<nav aria-label={t.nav.label}>
-				<a href="#asignaturas">{t.nav.subjects}</a>
-				<a href={`#${TEAM_ANCHOR}`}>{t.nav.team}</a>
-				<a href={`${localePrefix(other)}/`} hreflang={other} lang={other} aria-label={t.nav.languageLabel}>
-					{t.nav.language}
-				</a>
-			</nav>
-		</div>
-	</header>
+	<SiteHeader lang={lang} />
 
 	<main id="contenido">
 		<section class="hero">
@@ -76,63 +62,20 @@ const subjects = (await getSubjects())
 			<h2 id="publico-title">{t.audience.title}</h2>
 			<p>{t.audience.text}</p>
 		</section>
+
+		<section class="container block" aria-labelledby="aviso-title">
+			<h2 id="aviso-title">{t.disclaimer.title}</h2>
+			<p>{t.disclaimer.text}</p>
+			<p><a href={t.legal.path}>{t.disclaimer.link}</a></p>
+		</section>
 	</main>
 
-	<footer class="site-footer">
-		<div class="container bar">
-			<span translate="no">{PROJECT_NAME}</span>
-			<nav>
-				<a href={`#${TEAM_ANCHOR}`}>{t.footer.team}</a>
-				<a href={`https://github.com/${GITHUB_ORG}`}>{t.footer.github}</a>
-			</nav>
-		</div>
-	</footer>
+	<SiteFooter lang={lang} />
 
 	<TeamDialog lang={lang} />
 </Base>
 
 <style>
-	.site-header {
-		border-bottom: 1px solid var(--border);
-	}
-
-	.site-footer {
-		border-top: 1px solid var(--border);
-		margin-top: 4rem;
-		color: var(--muted);
-		font-size: 0.9rem;
-	}
-
-	.bar {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem 1.5rem;
-		padding-block: 1rem;
-	}
-
-	.bar nav {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 1.25rem;
-	}
-
-	.bar nav a {
-		color: var(--text);
-		text-decoration: none;
-	}
-
-	.bar nav a:hover {
-		text-decoration: underline;
-	}
-
-	.brand {
-		font-weight: 700;
-		color: var(--text);
-		text-decoration: none;
-	}
-
 	.hero {
 		padding-block: 4rem 3rem;
 		background: var(--accent-soft);

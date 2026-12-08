@@ -6,13 +6,20 @@ import { texts, type Lang } from '../lib/i18n';
 
 interface Props {
 	lang: Lang;
+	/** Por defecto, los de la portada. */
+	title?: string;
+	description?: string;
+	/** Ruta de la página en cada idioma; por defecto, la portada. */
+	paths?: Record<Lang, string>;
 }
 
-const { lang } = Astro.props;
+const { lang, paths = { es: '/', en: '/en/' } } = Astro.props;
 const t = texts[lang];
+const title = Astro.props.title ?? t.meta.title;
+const description = Astro.props.description ?? t.meta.description;
 const alternates = (['es', 'en'] as const).map((code) => ({
 	code,
-	href: new URL(code === 'es' ? '/' : `/${code}/`, Astro.site).href,
+	href: new URL(paths[code], Astro.site).href,
 }));
 ---
 
@@ -21,8 +28,8 @@ const alternates = (['es', 'en'] as const).map((code) => ({
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>{t.meta.title}</title>
-		<meta name="description" content={t.meta.description} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
 		<meta name="application-name" content={PROJECT_NAME} />
 		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
 		{alternates.map(({ code, href }) => <link rel="alternate" hreflang={code} href={href} />)}

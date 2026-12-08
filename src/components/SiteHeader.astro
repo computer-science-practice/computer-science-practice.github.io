@@ -1,0 +1,37 @@
+---
+// Cabecera de la portada y de sus páginas. En la portada los enlaces son anclas de la misma
+// página (la ventana del equipo se abre con su ancla); en el resto apuntan a la portada.
+import { PROJECT_NAME, TEAM_ANCHOR } from '@computer-science-practice/toolkit/project';
+import { localePrefix, texts, type Lang } from '../lib/i18n';
+
+interface Props {
+	lang: Lang;
+	/** Ruta de esta misma página en el otro idioma; por defecto, la portada. */
+	otherPath?: string;
+	/** Si es la portada, para usar anclas de la misma página. */
+	home?: boolean;
+}
+
+const { lang, otherPath, home = true } = Astro.props;
+const t = texts[lang];
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const base = home ? '' : `${localePrefix(lang)}/`;
+---
+
+<header class="site-header">
+	<div class="container bar">
+		<a class="brand" href={`${localePrefix(lang)}/`} translate="no">{PROJECT_NAME}</a>
+		<nav aria-label={t.nav.label}>
+			<a href={`${base}#asignaturas`}>{t.nav.subjects}</a>
+			<a href={`${base}#${TEAM_ANCHOR}`}>{t.nav.team}</a>
+			<a
+				href={otherPath ?? `${localePrefix(other)}/`}
+				hreflang={other}
+				lang={other}
+				aria-label={t.nav.languageLabel}
+			>
+				{t.nav.language}
+			</a>
+		</nav>
+	</div>
+</header>

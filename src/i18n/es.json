@@ -34,6 +34,82 @@
   },
   "footer": {
     "team": "Equipo del proyecto",
-    "github": "Código fuente en GitHub"
+    "github": "Código fuente en GitHub",
+    "legal": "Aviso legal"
+  },
+  "disclaimer": {
+    "title": "Antes de empezar",
+    "text": "Computer Science Practice es un proyecto sin ánimo de lucro: es gratuito, no tiene publicidad y nadie obtiene beneficio de él. Está pensado como refuerzo del grado, para repasar y practicar, y no como fuente principal de estudio: la referencia es siempre el material y las indicaciones de tu universidad. Cuidamos cada contenido, pero puede contener errores.",
+    "link": "Lee el aviso legal completo"
+  },
+  "legal": {
+    "path": "/aviso-legal/",
+    "metaTitle": "Aviso legal — Computer Science Practice",
+    "metaDescription": "Qué es Computer Science Practice, para qué sirve, qué garantías ofrece y cómo trata los datos.",
+    "title": "Aviso legal",
+    "updated": "Última actualización: 9 de diciembre de 2026.",
+    "intro": "Este aviso explica qué es este sitio web, para qué está pensado y en qué condiciones puedes usarlo. Usar el sitio supone aceptarlas.",
+    "sections": [
+      {
+        "title": "Qué es este proyecto",
+        "paragraphs": [
+          "Computer Science Practice es un proyecto educativo, gratuito y sin ánimo de lucro, que mantiene un equipo de personas voluntarias. No es una empresa ni un servicio comercial: no cobra por nada, no vende nada, no muestra publicidad y no obtiene ingresos de ningún tipo.",
+          "Para cualquier consulta, puedes escribir a {email}."
+        ]
+      },
+      {
+        "title": "Para qué sirve, y para qué no",
+        "paragraphs": [
+          "El contenido es material de refuerzo: sirve para repasar y practicar lo que se estudia en el Grado en Ingeniería Informática. Complementa la formación de tu universidad, pero no la sustituye: no reemplaza las clases, los materiales oficiales, la guía docente de cada asignatura ni la orientación del profesorado.",
+          "No recomendamos usarlo como fuente principal de estudio. Estudiar con este material no garantiza aprobar ninguna asignatura ni superar ninguna evaluación. Si algo de lo que encuentres aquí no coincide con lo que indica tu universidad, sigue siempre lo que indique tu universidad."
+        ]
+      },
+      {
+        "title": "Sin relación con ninguna universidad",
+        "paragraphs": [
+          "El proyecto no está vinculado, patrocinado ni avalado por ninguna universidad u otra institución. Cuando se nombran universidades, planes de estudio o asignaturas, es solo para orientar; esos nombres pertenecen a sus titulares."
+        ]
+      },
+      {
+        "title": "Exactitud del contenido",
+        "paragraphs": [
+          "Nos comprometemos a ofrecer el mejor material posible: lo redactamos con cuidado, lo revisamos y corregimos los errores en cuanto los conocemos. Aun así, se ofrece tal como está, sin garantía de que sea exacto, completo o esté actualizado, y puede cambiar o retirarse sin previo aviso.",
+          "Si encuentras un error, escríbenos a {email} y lo revisaremos."
+        ]
+      },
+      {
+        "title": "Responsabilidad",
+        "paragraphs": [
+          "Usas este sitio y su contenido por tu cuenta y bajo tu responsabilidad. En la medida en que lo permita la ley, el equipo del proyecto no responde de ningún daño o perjuicio derivado del uso del sitio o de la imposibilidad de usarlo, incluidos los resultados académicos, ni de los errores u omisiones del contenido, ni de las interrupciones o fallos técnicos del sitio."
+        ]
+      },
+      {
+        "title": "Enlaces a otros sitios",
+        "paragraphs": [
+          "Algunas páginas enlazan a vídeos, libros, herramientas y cursos de terceros. Los recomendamos porque nos parecen útiles, pero no los controlamos ni respondemos de su contenido, su disponibilidad o sus condiciones de uso. Enlazarlos no significa que tengamos relación con quienes los publican."
+        ]
+      },
+      {
+        "title": "Propiedad intelectual",
+        "paragraphs": [
+          "Los textos, ejercicios y el código de este sitio los ha escrito el equipo del proyecto. Puedes usarlos libremente para tu estudio personal; para cualquier otro uso, como copiarlos, publicarlos en otro sitio o usarlos con fines comerciales, pide permiso antes en {email}.",
+          "Si eres titular de algún derecho y crees que algún contenido de este sitio lo vulnera, escríbenos a {email}: lo revisaremos y, si procede, lo retiraremos cuanto antes."
+        ]
+      },
+      {
+        "title": "Privacidad",
+        "paragraphs": [
+          "El sitio no pide registro, no usa cookies ni herramientas de analítica o de publicidad, y no recoge datos personales. Solo guarda en tu navegador algunas preferencias que eliges tú, como mostrar u ocultar el menú lateral o la notación de las fórmulas; esos datos no salen de tu dispositivo y puedes borrarlos cuando quieras desde el navegador.",
+          "El sitio se publica en GitHub Pages, un servicio de GitHub, que puede registrar datos técnicos de las visitas, como la dirección IP, por motivos de seguridad. Ese tratamiento se rige por la política de privacidad de GitHub.",
+          "Si nos escribes, usaremos tu correo y lo que nos cuentes solo para responderte o, si quieres colaborar, para valorar tu propuesta. No lo compartiremos con nadie y puedes pedirnos en cualquier momento que lo borremos."
+        ]
+      },
+      {
+        "title": "Cambios y ley aplicable",
+        "paragraphs": [
+          "Podemos actualizar este aviso; la fecha de la última actualización figura al principio. Este aviso se rige por la legislación española."
+        ]
+      }
+    ]
   }
 }

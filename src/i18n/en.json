@@ -34,6 +34,82 @@
   },
   "footer": {
     "team": "Project team",
-    "github": "Source code on GitHub"
+    "github": "Source code on GitHub",
+    "legal": "Legal notice"
+  },
+  "disclaimer": {
+    "title": "Before you start",
+    "text": "Computer Science Practice is a non-profit project: it is free, it has no advertising and nobody makes money from it. It is meant to reinforce your degree, for review and practice, not to be your main source of study: your university's material and guidance always come first. We take care with every piece of content, but it may contain errors.",
+    "link": "Read the full legal notice"
+  },
+  "legal": {
+    "path": "/en/legal-notice/",
+    "metaTitle": "Legal notice — Computer Science Practice",
+    "metaDescription": "What Computer Science Practice is, what it is for, what it guarantees and how it handles data.",
+    "title": "Legal notice",
+    "updated": "Last updated: 9 December 2026.",
+    "intro": "This notice explains what this website is, what it is meant for and the terms under which you may use it. By using the site you accept these terms. The Spanish version is the reference text.",
+    "sections": [
+      {
+        "title": "What this project is",
+        "paragraphs": [
+          "Computer Science Practice is a free, non-profit educational project run by a team of volunteers. It is not a company or a commercial service: it charges nothing, sells nothing, shows no advertising and earns no income of any kind.",
+          "For any question, you can write to {email}."
+        ]
+      },
+      {
+        "title": "What it is for, and what it is not",
+        "paragraphs": [
+          "The content is study support: it helps you review and practise what you learn in the Computer Engineering degree. It complements your university's teaching but does not replace it: it is no substitute for lectures, official materials, each subject's syllabus or your lecturers' guidance.",
+          "We do not recommend using it as your main source of study. Studying with this material does not guarantee passing any subject or assessment. If anything here differs from what your university says, always follow your university."
+        ]
+      },
+      {
+        "title": "No link with any university",
+        "paragraphs": [
+          "The project is not affiliated with, sponsored or endorsed by any university or other institution. Universities, curricula and subjects are named for guidance only; those names belong to their owners."
+        ]
+      },
+      {
+        "title": "Accuracy of the content",
+        "paragraphs": [
+          "We are committed to offering the best material we can: we write it carefully, review it and fix errors as soon as we learn about them. Even so, it is provided as is, with no guarantee that it is accurate, complete or up to date, and it may change or be removed without notice.",
+          "If you find an error, write to {email} and we will look into it."
+        ]
+      },
+      {
+        "title": "Liability",
+        "paragraphs": [
+          "You use this site and its content at your own risk. To the extent permitted by law, the project team accepts no liability for any loss or damage arising from the use of the site or the inability to use it, including academic results, nor for errors or omissions in the content, nor for interruptions or technical faults of the site."
+        ]
+      },
+      {
+        "title": "Links to other sites",
+        "paragraphs": [
+          "Some pages link to third-party videos, books, tools and courses. We recommend them because we find them useful, but we do not control them and are not responsible for their content, availability or terms of use. Linking to them does not mean we have any relationship with their publishers."
+        ]
+      },
+      {
+        "title": "Intellectual property",
+        "paragraphs": [
+          "The texts, exercises and code on this site were written by the project team. You may use them freely for your personal study; for any other use, such as copying them, publishing them elsewhere or using them commercially, ask for permission first at {email}.",
+          "If you hold any rights and believe that content on this site infringes them, write to {email}: we will review it and, where appropriate, remove it as soon as possible."
+        ]
+      },
+      {
+        "title": "Privacy",
+        "paragraphs": [
+          "The site requires no registration, uses no cookies, analytics or advertising tools, and collects no personal data. It only stores in your browser a few preferences you choose, such as showing or hiding the sidebar or the notation for formulas; that data never leaves your device and you can delete it at any time from your browser.",
+          "The site is published on GitHub Pages, a GitHub service, which may log technical data about visits, such as IP addresses, for security purposes. That processing is governed by GitHub's privacy policy.",
+          "If you write to us, we will use your email and what you tell us only to reply or, if you want to contribute, to consider your proposal. We will not share it with anyone, and you can ask us to delete it at any time."
+        ]
+      },
+      {
+        "title": "Changes and governing law",
+        "paragraphs": [
+          "We may update this notice; the date of the last update appears at the top. This notice is governed by Spanish law."
+        ]
+      }
+    ]
   }
 }

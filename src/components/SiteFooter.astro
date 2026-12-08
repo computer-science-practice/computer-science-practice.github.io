@@ -1,0 +1,26 @@
+---
+// Pie de la portada y de sus páginas, con el enlace al aviso legal.
+import { GITHUB_ORG, PROJECT_NAME, TEAM_ANCHOR } from '@computer-science-practice/toolkit/project';
+import { localePrefix, texts, type Lang } from '../lib/i18n';
+
+interface Props {
+	lang: Lang;
+	/** Si es la portada, para usar el ancla de la ventana del equipo en la misma página. */
+	home?: boolean;
+}
+
+const { lang, home = true } = Astro.props;
+const t = texts[lang];
+const base = home ? '' : `${localePrefix(lang)}/`;
+---
+
+<footer class="site-footer">
+	<div class="container bar">
+		<span translate="no">{PROJECT_NAME}</span>
+		<nav>
+			<a href={`${base}#${TEAM_ANCHOR}`}>{t.footer.team}</a>
+			<a href={t.legal.path}>{t.footer.legal}</a>
+			<a href={`https://github.com/${GITHUB_ORG}`}>{t.footer.github}</a>
+		</nav>
+	</div>
+</footer>
