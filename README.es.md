@@ -51,3 +51,9 @@ npm run build     # compila la web en dist/
 
 Se compila y publica en GitHub Pages en cada push a `main` y una vez al día, para recoger las
 asignaturas publicadas desde el último despliegue.
+
+## Licencia
+
+- **Textos** de la portada y del aviso legal (`src/i18n/`): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es)
+  ([texto legal](LICENSE-CONTENT)).
+- **Código** (el resto): [licencia MIT](LICENSE).

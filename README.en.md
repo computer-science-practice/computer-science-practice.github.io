@@ -49,3 +49,9 @@ npm run build     # builds the site into dist/
 
 The site is built and published to GitHub Pages on every push to `main`, and once a day to
 pick up subjects published since the last deployment.
+
+## Licence
+
+- **Texts** of the home page and the legal notice (`src/i18n/`): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en)
+  ([legal code](LICENSE-CONTENT)).
+- **Code** (everything else): [MIT licence](LICENSE).
