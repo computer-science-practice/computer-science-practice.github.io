@@ -37,7 +37,11 @@
   "team": {
     "title": "Equipo del proyecto",
     "intro": "Las personas que crean y mantienen Computer Science Practice.",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "join": "¿Quieres colaborar?",
+    "contact": "Contacta con el equipo",
+    "mailSubject": "Quiero colaborar en Computer Science Practice",
+    "mailBody": "Hola:\n\nMe gustaría colaborar en Computer Science Practice. Respondo a estas preguntas:\n\n1. Nombre y perfil de GitHub:\n\n2. Universidad y grado que estudias o has estudiado:\n\n3. Asignaturas que tienes aprobadas y en cuál te gustaría colaborar:\n\n4. Cómo te gustaría colaborar (temario, ejercicios, traducción al inglés, código, revisión…):\n\n5. ¿Sabes trabajar con git y GitHub (clonar un repositorio, ramas, pull requests)?\n\n6. Tiempo que podrías dedicarle, más o menos:\n\n7. Por qué te interesa el proyecto:\n"
   },
   "footer": {
     "team": "Equipo del proyecto",

@@ -37,7 +37,11 @@
   "team": {
     "title": "Project team",
     "intro": "The people who create and maintain Computer Science Practice.",
-    "close": "Close"
+    "close": "Close",
+    "join": "Want to contribute?",
+    "contact": "Contact the team",
+    "mailSubject": "I want to contribute to Computer Science Practice",
+    "mailBody": "Hello,\n\nI would like to contribute to Computer Science Practice. Here are my answers:\n\n1. Name and GitHub profile:\n\n2. University and degree you study or have studied:\n\n3. Subjects you have passed and which one you would like to contribute to:\n\n4. How you would like to contribute (lessons, exercises, translation, code, review…):\n\n5. Can you work with git and GitHub (cloning a repository, branches, pull requests)?\n\n6. Roughly how much time you could devote:\n\n7. Why you are interested in the project:\n"
   },
   "footer": {
     "team": "Project team",

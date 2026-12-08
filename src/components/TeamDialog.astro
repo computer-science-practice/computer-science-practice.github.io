@@ -1,7 +1,10 @@
 ---
 // Ventana emergente con el equipo. Se abre con el ancla #equipo, también desde las asignaturas.
+// Al final, un enlace para colaborar abre un correo con preguntas ya escritas: sirven para
+// conocer a quien escribe antes de sumarlo al proyecto.
 import { TEAM_ANCHOR } from '@computer-science-practice/toolkit/project';
 import team from '../data/equipo.json';
+import contact from '../data/contacto.json';
 import { texts, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -10,6 +13,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = texts[lang].team;
+const mail = `mailto:${contact.email}?subject=${encodeURIComponent(t.mailSubject)}&body=${encodeURIComponent(t.mailBody)}`;
 ---
 
 <dialog id={TEAM_ANCHOR} class="team" aria-labelledby="team-title">
@@ -29,6 +33,9 @@ const t = texts[lang].team;
 				))
 			}
 		</ul>
+		<p class="team-join">
+			{t.join} <a href={mail}>{t.contact}</a>
+		</p>
 	</div>
 </dialog>
 
@@ -124,6 +131,12 @@ const t = texts[lang].team;
 		display: flex;
 		flex-direction: column;
 		padding: 0.75rem 0;
+		border-top: 1px solid var(--border);
+	}
+
+	.team-join {
+		margin: 1rem 0 0;
+		padding-top: 1rem;
 		border-top: 1px solid var(--border);
 	}
 
