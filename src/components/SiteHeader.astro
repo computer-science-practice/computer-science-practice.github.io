@@ -1,7 +1,7 @@
 ---
 // Cabecera de la portada y de sus páginas. En la portada los enlaces son anclas de la misma
-// página (la ventana del equipo se abre con su ancla); en el resto apuntan a la portada.
-import { PROJECT_NAME, TEAM_ANCHOR } from '@computer-science-practice/toolkit/project';
+// página; en el resto apuntan a la portada.
+import { PROJECT_NAME } from '@computer-science-practice/toolkit/project';
 import { localePrefix, texts, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -23,7 +23,6 @@ const base = home ? '' : `${localePrefix(lang)}/`;
 		<a class="brand" href={`${localePrefix(lang)}/`} translate="no">{PROJECT_NAME}</a>
 		<nav aria-label={t.nav.label}>
 			<a href={`${base}#asignaturas`}>{t.nav.subjects}</a>
-			<a href={`${base}#${TEAM_ANCHOR}`}>{t.nav.team}</a>
 			<a
 				href={otherPath ?? `${localePrefix(other)}/`}
 				hreflang={other}
