@@ -91,7 +91,9 @@
       {
         "title": "Intellectual property",
         "paragraphs": [
-          "The texts, exercises and code on this site were written by the project team. You may use them freely for your personal study; for any other use, such as copying them, publishing them elsewhere or using them commercially, ask for permission first at {email}.",
+          "The texts, exercises and code on this site were written by the project team and are published under open licences.",
+          "The content (lessons, concepts, summaries, exercises and exams) is licensed under <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en\">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (CC BY-NC-SA 4.0)</a>: you may share and adapt it as long as you credit Computer Science Practice, do not use it for commercial purposes and publish your work under the same licence.",
+          "The code, available on <a href=\"https://github.com/computer-science-practice\">GitHub</a>, is licensed under the MIT licence. For any use the licences do not cover, ask for permission first at {email}.",
           "If you hold any rights and believe that content on this site infringes them, write to {email}: we will review it and, where appropriate, remove it as soon as possible."
         ]
       },
