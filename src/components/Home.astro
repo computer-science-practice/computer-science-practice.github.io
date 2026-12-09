@@ -20,6 +20,7 @@ const subjects = (await getSubjects())
 		name: subject.name[lang],
 		description: subject.description[lang],
 		href: lang === 'es' ? subject.url : `${subject.url}${lang}/`,
+		icon: subject.icon,
 	}))
 	.sort((a, b) => a.name.localeCompare(b.name, lang));
 ---
@@ -48,6 +49,7 @@ const subjects = (await getSubjects())
 						{subjects.map((subject) => (
 							<li class="card">
 								<h3>
+									{subject.icon && <img src={subject.icon} alt="" width="40" height="40" loading="lazy" />}
 									<a href={subject.href}>{subject.name}</a>
 								</h3>
 								<p>{subject.description}</p>
@@ -131,8 +133,16 @@ const subjects = (await getSubjects())
 	}
 
 	.card h3 {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
 		margin: 0;
 		font-size: 1.2rem;
+	}
+
+	.card h3 img {
+		flex: none;
+		border-radius: 0.5rem;
 	}
 
 	.card p {

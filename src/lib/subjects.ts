@@ -10,6 +10,8 @@ export interface Subject {
 	name: { es: string; en: string };
 	description: { es: string; en: string };
 	url: string;
+	/** Dirección del logo de la asignatura, si tiene. */
+	icon?: string;
 }
 
 interface Repo {
@@ -64,7 +66,9 @@ async function loadManifest(slug: string): Promise<Subject | null> {
 		const response = await fetch(`${url}${SUBJECT_MANIFEST}`);
 		if (!response.ok) return null;
 		const manifest = await response.json();
-		return { ...manifest, slug, url };
+		// El logo viene como ruta desde la dirección de la asignatura.
+		const icon = typeof manifest.icon === 'string' ? new URL(manifest.icon, url).href : undefined;
+		return { ...manifest, slug, url, icon };
 	} catch {
 		return null;
 	}
