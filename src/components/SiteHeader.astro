@@ -26,6 +26,13 @@ const base = home ? '' : `${localePrefix(lang)}/`;
 		</a>
 		<nav aria-label={t.nav.label}>
 			<a href={`${base}#asignaturas`}>{t.nav.subjects}</a>
+			<label class="theme-select">
+				<select aria-label={t.nav.themeLabel}>
+					<option value="auto">{t.nav.themeAuto}</option>
+					<option value="light">{t.nav.themeLight}</option>
+					<option value="dark">{t.nav.themeDark}</option>
+				</select>
+			</label>
 			<a
 				href={otherPath ?? `${localePrefix(other)}/`}
 				hreflang={other}
@@ -37,3 +44,30 @@ const base = home ? '' : `${localePrefix(lang)}/`;
 		</nav>
 	</div>
 </header>
+
+<script>
+	// Tema claro, oscuro o el del sistema. Se guarda con la misma clave que Starlight (`starlight-theme`:
+	// 'light', 'dark' o vacío para «auto»), así que la elección vale también en las asignaturas.
+	type Theme = 'auto' | 'light' | 'dark';
+	const KEY = 'starlight-theme';
+	const system = () => (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+	const load = (): Theme => {
+		const value = localStorage.getItem(KEY);
+		return value === 'light' || value === 'dark' ? value : 'auto';
+	};
+	const apply = (theme: Theme) => {
+		document.documentElement.dataset.theme = theme === 'auto' ? system() : theme;
+		document.querySelectorAll<HTMLSelectElement>('.theme-select select').forEach((select) => (select.value = theme));
+	};
+	apply(load());
+	document.querySelectorAll<HTMLSelectElement>('.theme-select select').forEach((select) =>
+		select.addEventListener('change', () => {
+			const theme = select.value as Theme;
+			localStorage.setItem(KEY, theme === 'auto' ? '' : theme);
+			apply(theme);
+		}),
+	);
+	matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+		if (load() === 'auto') apply('auto');
+	});
+</script>

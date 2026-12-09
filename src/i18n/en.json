@@ -7,7 +7,12 @@
     "label": "Main navigation",
     "subjects": "Subjects",
     "language": "Español",
-    "languageLabel": "View the home page in Spanish"
+    "languageLabel": "View the home page in Spanish",
+    "theme": "Theme",
+    "themeLabel": "Choose between light, dark or system theme",
+    "themeAuto": "Auto",
+    "themeLight": "Light",
+    "themeDark": "Dark"
   },
   "hero": {
     "subtitle": "Study material for Computer Engineering",

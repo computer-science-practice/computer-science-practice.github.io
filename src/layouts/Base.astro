@@ -31,6 +31,14 @@ const alternates = (['es', 'en'] as const).map((code) => ({
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="application-name" content={PROJECT_NAME} />
+		<!-- Tema claro u oscuro antes de pintar (sin parpadeo): la misma preferencia que las asignaturas. -->
+		<script is:inline>
+			(() => {
+				const stored = typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+				const theme = stored || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+				document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+			})();
+		</script>
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />

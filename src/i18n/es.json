@@ -7,7 +7,12 @@
     "label": "Navegación principal",
     "subjects": "Asignaturas",
     "language": "English",
-    "languageLabel": "Ver la portada en inglés"
+    "languageLabel": "Ver la portada en inglés",
+    "theme": "Tema",
+    "themeLabel": "Elige entre tema claro, oscuro o el del sistema",
+    "themeAuto": "Auto",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro"
   },
   "hero": {
     "subtitle": "Material de refuerzo para Ingeniería Informática",

@@ -13,8 +13,27 @@
 	line-height: 1.6;
 }
 
+/*
+ * Tema oscuro: lo elige el selector de la cabecera (`data-theme`, la misma preferencia que guardan las
+ * asignaturas) o, sin JavaScript, el sistema.
+ */
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--bg: #111318;
+	--surface: #1a1d24;
+	--text: #e8eaed;
+	--muted: #a8b0bd;
+	--border: #2c313a;
+	--accent: #8ab4ff;
+	--accent-soft: #1e2a44;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
 @media (prefers-color-scheme: dark) {
-	:root {
+	:root:not([data-theme]) {
 		--bg: #111318;
 		--surface: #1a1d24;
 		--text: #e8eaed;
@@ -99,6 +118,21 @@ a {
 
 .bar nav a:hover {
 	text-decoration: underline;
+}
+
+.bar nav {
+	align-items: center;
+}
+
+.theme-select select {
+	padding: 0.2rem 0.4rem;
+	font: inherit;
+	font-size: 0.9rem;
+	color: var(--text);
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 0.4rem;
+	cursor: pointer;
 }
 
 .brand {
