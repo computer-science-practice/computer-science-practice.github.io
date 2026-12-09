@@ -39,7 +39,7 @@ const alternates = (['es', 'en'] as const).map((code) => ({
 				document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
 			})();
 		</script>
-		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="icon" href="/favicon.png" type="image/png" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
 		{alternates.map(({ code, href }) => <link rel="alternate" hreflang={code} href={href} />)}
