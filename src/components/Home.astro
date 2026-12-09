@@ -45,6 +45,11 @@ const subjects = (await getSubjects())
 				subjects.length === 0 ? (
 					<p class="empty">{t.subjects.empty}</p>
 				) : (
+					<p class="more">{t.subjects.more}</p>
+				)
+			}
+			{
+				subjects.length > 0 && (
 					<ul class="cards">
 						{subjects.map((subject) => (
 							<li class="card">
@@ -112,7 +117,8 @@ const subjects = (await getSubjects())
 		margin: 0 0 1rem;
 	}
 
-	.empty {
+	.empty,
+	.more {
 		color: var(--muted);
 	}
 
