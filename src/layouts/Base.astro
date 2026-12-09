@@ -31,6 +31,8 @@ const alternates = (['es', 'en'] as const).map((code) => ({
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="application-name" content={PROJECT_NAME} />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
 		{alternates.map(({ code, href }) => <link rel="alternate" hreflang={code} href={href} />)}
 		<link rel="alternate" hreflang="x-default" href={alternates[0].href} />

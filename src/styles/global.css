@@ -102,7 +102,16 @@ a {
 }
 
 .brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
 	font-weight: 700;
 	color: var(--text);
 	text-decoration: none;
+}
+
+/* Logo temporal del proyecto (ver el planteamiento: no condiciona los estilos). */
+.brand img {
+	flex: none;
+	border-radius: 0.4rem;
 }
