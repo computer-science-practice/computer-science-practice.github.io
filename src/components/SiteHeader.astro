@@ -47,7 +47,7 @@ const base = home ? '' : `${localePrefix(lang)}/`;
 
 <script>
 	// Tema claro, oscuro o el del sistema. Se guarda con la misma clave que Starlight (`starlight-theme`:
-	// 'light', 'dark' o vacío para «auto»), así que la elección vale también en las asignaturas.
+	// 'light', 'dark' o vacío para "auto"), así que la elección vale también en las asignaturas.
 	type Theme = 'auto' | 'light' | 'dark';
 	const KEY = 'starlight-theme';
 	const system = () => (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
