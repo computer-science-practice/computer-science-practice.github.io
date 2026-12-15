@@ -47,5 +47,9 @@ const alternates = (['es', 'en'] as const).map((code) => ({
 	</head>
 	<body>
 		<slot />
+		<script>
+			// Estadísticas de visitas: el mismo archivo de toolkit que usan las asignaturas.
+			import '@computer-science-practice/toolkit/scripts/analytics.js';
+		</script>
 	</body>
 </html>
