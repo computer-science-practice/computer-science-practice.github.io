@@ -52,7 +52,7 @@
     "metaTitle": "Legal notice — Computer Science Practice",
     "metaDescription": "What Computer Science Practice is, what it is for, what it guarantees and how it handles data.",
     "title": "Legal notice",
-    "updated": "Last updated: 9 December 2026.",
+    "updated": "Last updated: 15 December 2026.",
     "intro": "This notice explains what this website is, what it is meant for and the terms under which you may use it. By using the site you accept these terms. The Spanish version is the reference text.",
     "sections": [
       {
@@ -106,7 +106,8 @@
       {
         "title": "Privacy",
         "paragraphs": [
-          "The site requires no registration, uses no cookies, analytics or advertising tools, and collects no personal data. It only stores in your browser a few preferences you choose, such as showing or hiding the sidebar or the notation for formulas; that data never leaves your device and you can delete it at any time from your browser.",
+          "The site requires no registration, uses no cookies and carries no advertising. It only stores in your browser a few preferences you choose, such as showing or hiding the sidebar or the notation for formulas; that data never leaves your device and you can delete it at any time from your browser.",
+          "To know whether the site is used and which pages are useful, we count visits with Cloudflare Web Analytics, a Cloudflare service. It shows us aggregate data: pages viewed, the website visitors come from, country, browser, device type and loading time. It uses no cookies and stores nothing in your browser and, according to Cloudflare, it does not collect visitors' personal data or identify them by their IP address. We do not send it your answers, your marks or your preferences. You can read <a href=\"https://github.com/computer-science-practice/toolkit/blob/main/src/scripts/analytics.js\">the code that loads it</a>, which is the same across the whole site, and <a href=\"https://developers.cloudflare.com/web-analytics/\">how it works</a>.",
           "The site is published on GitHub Pages, a GitHub service, which may log technical data about visits, such as IP addresses, for security purposes. That processing is governed by GitHub's privacy policy.",
           "If you write to us, we will use your email and what you tell us only to reply or, if you want to contribute, to consider your proposal. We will not share it with anyone, and you can ask us to delete it at any time."
         ]

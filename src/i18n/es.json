@@ -52,7 +52,7 @@
     "metaTitle": "Aviso legal — Computer Science Practice",
     "metaDescription": "Qué es Computer Science Practice, para qué sirve, qué garantías ofrece y cómo trata los datos.",
     "title": "Aviso legal",
-    "updated": "Última actualización: 9 de diciembre de 2026.",
+    "updated": "Última actualización: 15 de diciembre de 2026.",
     "intro": "Este aviso explica qué es este sitio web, para qué está pensado y en qué condiciones puedes usarlo. Usar el sitio supone aceptarlas.",
     "sections": [
       {
@@ -106,7 +106,8 @@
       {
         "title": "Privacidad",
         "paragraphs": [
-          "El sitio no pide registro, no usa cookies ni herramientas de analítica o de publicidad, y no recoge datos personales. Solo guarda en tu navegador algunas preferencias que eliges tú, como mostrar u ocultar el menú lateral o la notación de las fórmulas; esos datos no salen de tu dispositivo y puedes borrarlos cuando quieras desde el navegador.",
+          "El sitio no pide registro, no usa cookies y no tiene publicidad. Solo guarda en tu navegador algunas preferencias que eliges tú, como mostrar u ocultar el menú lateral o la notación de las fórmulas; esos datos no salen de tu dispositivo y puedes borrarlos cuando quieras desde el navegador.",
+          "Para saber si el sitio se usa y qué páginas resultan útiles, contamos las visitas con Cloudflare Web Analytics, un servicio de Cloudflare. Nos muestra datos agregados: páginas vistas, desde qué web se llega, país, navegador, tipo de dispositivo y tiempo de carga. No usa cookies ni guarda nada en tu navegador y, según Cloudflare, no recoge datos personales de los visitantes ni los identifica por su dirección IP. No le enviamos tus respuestas, tus notas ni tus preferencias. Puedes leer <a href=\"https://github.com/computer-science-practice/toolkit/blob/main/src/scripts/analytics.js\">el código que lo carga</a>, que es el mismo en todo el sitio, y <a href=\"https://developers.cloudflare.com/web-analytics/\">cómo funciona (en inglés)</a>.",
           "El sitio se publica en GitHub Pages, un servicio de GitHub, que puede registrar datos técnicos de las visitas, como la dirección IP, por motivos de seguridad. Ese tratamiento se rige por la política de privacidad de GitHub.",
           "Si nos escribes, usaremos tu correo y lo que nos cuentes solo para responderte o, si quieres colaborar, para valorar tu propuesta. No lo compartiremos con nadie y puedes pedirnos en cualquier momento que lo borremos."
         ]
