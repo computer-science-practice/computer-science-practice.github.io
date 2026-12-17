@@ -9,7 +9,7 @@
   },
   {
     "name": { "es": "Bases de datos", "en": "Databases" },
-    "subjects": []
+    "subjects": ["diseno-bases-datos"]
   },
   {
     "name": { "es": "Empresa", "en": "Business" },
