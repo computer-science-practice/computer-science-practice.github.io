@@ -22,13 +22,15 @@ Cada asignatura vive en su propio repositorio de la organización. Al compilar, 
    descripción en los dos idiomas.
 3. Muestra solo las asignaturas cuya ficha ya está publicada.
 
-Añadir una asignatura no requiere tocar este repositorio.
+Después las agrupa por materia, en el orden de `src/data/materias.json`. Al publicar una asignatura se
+añade a ese archivo; mientras no esté, sale en un grupo final, "Otras asignaturas".
 
 ## Estructura
 
 ```
 src/i18n/            ← textos de la portada en español e inglés
 src/data/equipo.json ← miembros del equipo
+src/data/materias.json ← materias y orden de las asignaturas
 src/components/      ← plantilla de la portada y ventana del equipo
 src/lib/             ← carga de las asignaturas y utilidades de idioma
 src/pages/           ← páginas en español (raíz) e inglés (/en/)

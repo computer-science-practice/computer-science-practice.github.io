@@ -4,6 +4,8 @@ import {
 	SUBJECT_MANIFEST,
 	SUBJECT_TOPIC,
 } from '@computer-science-practice/toolkit/project';
+import areas from '../data/materias.json';
+import { texts, type Lang } from './i18n';
 
 export interface Subject {
 	slug: string;
@@ -29,6 +31,27 @@ let cache: Promise<Subject[]> | undefined;
 export function getSubjects(): Promise<Subject[]> {
 	cache ??= loadSubjects();
 	return cache;
+}
+
+/**
+ * Asignaturas publicadas, agrupadas por materia y en el orden de `data/materias.json`. Las materias sin
+ * asignaturas no salen, y las asignaturas que no están en el archivo van en un grupo final.
+ */
+export async function getSubjectGroups(lang: Lang): Promise<{ name: string; subjects: Subject[] }[]> {
+	const subjects = await getSubjects();
+	const bySlug = new Map(subjects.map((subject) => [subject.slug, subject]));
+	const listed = new Set(areas.flatMap((area) => area.subjects as string[]));
+	const others = subjects
+		.filter(({ slug }) => !listed.has(slug))
+		.sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang));
+
+	return [
+		...areas.map((area) => ({
+			name: area.name[lang],
+			subjects: (area.subjects as string[]).map((slug) => bySlug.get(slug)).filter((subject) => subject !== undefined),
+		})),
+		{ name: texts[lang].subjects.others, subjects: others },
+	].filter((group) => group.subjects.length > 0);
 }
 
 async function loadSubjects(): Promise<Subject[]> {

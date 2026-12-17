@@ -22,11 +22,12 @@
     "title": "Subjects",
     "empty": "The first subjects are being prepared.",
     "more": "More subjects are coming soon.",
+    "others": "Other subjects",
     "open": "Go to"
   },
   "audience": {
     "title": "Who it is for",
-    "text": "The content follows the Computer Engineering degree curricula of Spanish universities. Each university teaches subjects in different years, so here they are organised by name only."
+    "text": "The content follows the Computer Engineering degree curricula of Spanish universities. Each university teaches subjects in different years, so here they are grouped by area."
   },
   "team": {
     "title": "Project team",

@@ -20,13 +20,15 @@ Each subject lives in its own repository in the organisation. At build time, the
    description in both languages.
 3. Shows only the subjects whose manifest is already published.
 
-Adding a subject does not require changing this repository.
+It then groups them by area, in the order given in `src/data/materias.json`. When a subject is published
+it is added to that file; until then, it appears in a final group, "Other subjects".
 
 ## Structure
 
 ```
 src/i18n/            ← home page texts in Spanish and English
 src/data/equipo.json ← team members
+src/data/materias.json ← areas and order of the subjects
 src/components/      ← home page template and team pop-up
 src/lib/             ← subject loading and language helpers
 src/pages/           ← pages in Spanish (root) and English (/en/)

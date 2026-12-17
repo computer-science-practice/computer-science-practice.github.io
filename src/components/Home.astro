@@ -3,7 +3,7 @@
 import { PROJECT_NAME } from '@computer-science-practice/toolkit/project';
 import Base from '../layouts/Base.astro';
 import { texts, type Lang } from '../lib/i18n';
-import { getSubjects } from '../lib/subjects';
+import { getSubjectGroups } from '../lib/subjects';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
 import TeamDialog from './TeamDialog.astro';
@@ -15,14 +15,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = texts[lang];
 
-const subjects = (await getSubjects())
-	.map((subject) => ({
-		name: subject.name[lang],
-		description: subject.description[lang],
-		href: lang === 'es' ? subject.url : `${subject.url}${lang}/`,
-		icon: subject.icon,
-	}))
-	.sort((a, b) => a.name.localeCompare(b.name, lang));
+const groups = await getSubjectGroups(lang);
 ---
 
 <Base lang={lang}>
@@ -42,26 +35,29 @@ const subjects = (await getSubjects())
 		<section id="asignaturas" class="container block" aria-labelledby="asignaturas-title">
 			<h2 id="asignaturas-title">{t.subjects.title}</h2>
 			{
-				subjects.length === 0 ? (
+				groups.length === 0 ? (
 					<p class="empty">{t.subjects.empty}</p>
 				) : (
 					<p class="more">{t.subjects.more}</p>
 				)
 			}
 			{
-				subjects.length > 0 && (
-					<ul class="cards">
-						{subjects.map((subject) => (
-							<li class="card">
-								<h3>
-									{subject.icon && <img src={subject.icon} alt="" width="40" height="40" loading="lazy" />}
-									<a href={subject.href}>{subject.name}</a>
-								</h3>
-								<p>{subject.description}</p>
-							</li>
-						))}
-					</ul>
-				)
+				groups.map(({ name, subjects }) => (
+					<section class="group">
+						<h3>{name}</h3>
+						<ul class="cards">
+							{subjects.map((subject) => (
+								<li class="card">
+									<h4>
+										{subject.icon && <img src={subject.icon} alt="" width="40" height="40" loading="lazy" />}
+										<a href={lang === 'es' ? subject.url : `${subject.url}${lang}/`}>{subject.name[lang]}</a>
+									</h4>
+									<p>{subject.description[lang]}</p>
+								</li>
+							))}
+						</ul>
+					</section>
+				))
 			}
 		</section>
 
@@ -122,6 +118,15 @@ const subjects = (await getSubjects())
 		color: var(--muted);
 	}
 
+	.group {
+		margin-top: 2rem;
+	}
+
+	.group > h3 {
+		margin: 0 0 0.75rem;
+		font-size: 1.2rem;
+	}
+
 	.cards {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
@@ -138,15 +143,15 @@ const subjects = (await getSubjects())
 		background: var(--surface);
 	}
 
-	.card h3 {
+	.card h4 {
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
 		margin: 0;
-		font-size: 1.2rem;
+		font-size: 1.1rem;
 	}
 
-	.card h3 img {
+	.card h4 img {
 		flex: none;
 		border-radius: 0.5rem;
 	}
