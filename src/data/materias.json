@@ -12,6 +12,10 @@
     "subjects": ["diseno-bases-datos"]
   },
   {
+    "name": { "es": "Ingeniería del software", "en": "Software engineering" },
+    "subjects": ["ingenieria-software"]
+  },
+  {
     "name": { "es": "Empresa", "en": "Business" },
     "subjects": ["organizaciones"]
   }
