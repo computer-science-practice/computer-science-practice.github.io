@@ -1,7 +1,9 @@
 ---
 // Cabecera de la portada y de sus páginas. En la portada los enlaces son anclas de la misma
-// página; en el resto apuntan a la portada.
-import { PROJECT_NAME } from '@computer-science-practice/toolkit/project';
+// página; en el resto apuntan a la portada. El buscador busca en los conceptos de todas las
+// asignaturas.
+import ConceptSearch from '@computer-science-practice/toolkit/components/ConceptSearch.astro';
+import { CONCEPT_INDEX, PROJECT_NAME } from '@computer-science-practice/toolkit/project';
 import { localePrefix, texts, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -25,6 +27,7 @@ const base = home ? '' : `${localePrefix(lang)}/`;
 			{PROJECT_NAME}
 		</a>
 		<nav aria-label={t.nav.label}>
+			<ConceptSearch lang={lang} source={`/${CONCEPT_INDEX}`} showSubject />
 			<a href={`${base}#asignaturas`}>{t.nav.subjects}</a>
 			<label class="theme-select">
 				<select aria-label={t.nav.themeLabel}>

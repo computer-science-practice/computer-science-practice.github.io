@@ -97,6 +97,8 @@ a {
 }
 
 .bar {
+	/* La caja del buscador, abierta en el móvil, la ocupa entera. */
+	position: relative;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
