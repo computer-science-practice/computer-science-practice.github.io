@@ -48,6 +48,11 @@
     "text": "Computer Science Practice is a non-profit project: it is free, it has no advertising and nobody makes money from it. It is meant to reinforce your degree, for review and practice, not to be your main source of study: your university's material and guidance always come first. We take care with every piece of content, but it may contain errors.",
     "link": "Read the full legal notice"
   },
+  "search": {
+    "metaTitle": "Search concepts — Computer Science Practice",
+    "metaDescription": "Concept search results across all subjects.",
+    "title": "Search concepts"
+  },
   "legal": {
     "path": "/en/legal-notice/",
     "metaTitle": "Legal notice — Computer Science Practice",

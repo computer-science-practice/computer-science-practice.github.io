@@ -11,9 +11,11 @@ interface Props {
 	description?: string;
 	/** Ruta de la página en cada idioma; por defecto, la portada. */
 	paths?: Record<Lang, string>;
+	/** Si los buscadores no deben indexarla (la página de resultados del buscador de conceptos). */
+	noindex?: boolean;
 }
 
-const { lang, paths = { es: '/', en: '/en/' } } = Astro.props;
+const { lang, paths = { es: '/', en: '/en/' }, noindex = false } = Astro.props;
 const t = texts[lang];
 const title = Astro.props.title ?? t.meta.title;
 const description = Astro.props.description ?? t.meta.description;
@@ -30,6 +32,7 @@ const alternates = (['es', 'en'] as const).map((code) => ({
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		{noindex && <meta name="robots" content="noindex" />}
 		<meta name="application-name" content={PROJECT_NAME} />
 		<!-- Tema claro u oscuro antes de pintar (sin parpadeo): la misma preferencia que las asignaturas. -->
 		<script is:inline>

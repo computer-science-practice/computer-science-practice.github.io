@@ -48,6 +48,11 @@
     "text": "Computer Science Practice es un proyecto sin ánimo de lucro: es gratuito, no tiene publicidad y nadie obtiene beneficio de él. Está pensado como refuerzo del grado, para repasar y practicar, y no como fuente principal de estudio: la referencia es siempre el material y las indicaciones de tu universidad. Cuidamos cada contenido, pero puede contener errores.",
     "link": "Lee el aviso legal completo"
   },
+  "search": {
+    "metaTitle": "Buscar conceptos — Computer Science Practice",
+    "metaDescription": "Resultados de la búsqueda de conceptos en todas las asignaturas.",
+    "title": "Buscar conceptos"
+  },
   "legal": {
     "path": "/aviso-legal/",
     "metaTitle": "Aviso legal — Computer Science Practice",

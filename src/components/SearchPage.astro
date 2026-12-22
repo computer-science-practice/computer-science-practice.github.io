@@ -1,0 +1,43 @@
+---
+// Página de resultados del buscador de conceptos (/buscar/?q=… y /en/buscar/?q=…): los conceptos de
+// todas las asignaturas que coinciden, cada uno con su asignatura. Lo buscado se lee en el navegador.
+import ConceptResults from '@computer-science-practice/toolkit/components/ConceptResults.astro';
+import { searchPagePath } from '@computer-science-practice/toolkit/concepts';
+import { CONCEPT_INDEX } from '@computer-science-practice/toolkit/project';
+import Base from '../layouts/Base.astro';
+import { texts, type Lang } from '../lib/i18n';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = texts[lang];
+const other: Lang = lang === 'es' ? 'en' : 'es';
+---
+
+<Base
+	lang={lang}
+	title={t.search.metaTitle}
+	description={t.search.metaDescription}
+	paths={{ es: searchPagePath('', 'es'), en: searchPagePath('', 'en') }}
+	noindex
+>
+	<SiteHeader lang={lang} home={false} otherPath={searchPagePath('', other)} />
+
+	<main id="contenido" class="container search-page">
+		<h1>{t.search.title}</h1>
+		<ConceptResults lang={lang} source={`/${CONCEPT_INDEX}`} showSubject />
+	</main>
+
+	<SiteFooter lang={lang} home={false} />
+</Base>
+
+<style>
+	.search-page {
+		max-width: 48rem;
+		padding-block: 2rem;
+	}
+</style>
