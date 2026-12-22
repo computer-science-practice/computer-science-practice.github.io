@@ -5,7 +5,7 @@
   },
   {
     "name": { "es": "Programación", "en": "Programming" },
-    "subjects": ["fundamentos-programacion", "fundamentos-programacion-2"]
+    "subjects": ["fundamentos-programacion", "fundamentos-programacion-2", "programacion-orientada-objetos"]
   },
   {
     "name": { "es": "Bases de datos", "en": "Databases" },
