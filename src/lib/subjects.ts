@@ -1,4 +1,5 @@
 import {
+	CONCEPT_INDEX,
 	GITHUB_ORG,
 	SITE,
 	SUBJECT_MANIFEST,
@@ -92,6 +93,34 @@ async function loadManifest(slug: string): Promise<Subject | null> {
 		// El logo viene como ruta desde la dirección de la asignatura.
 		const icon = typeof manifest.icon === 'string' ? new URL(manifest.icon, url).href : undefined;
 		return { ...manifest, slug, url, icon };
+	} catch {
+		return null;
+	}
+}
+
+/** Conceptos de una asignatura, como los publica (`conceptos.json`): nombre y alias de cada ficha. */
+export interface ConceptIndex {
+	slug: string;
+	name: { es: string; en: string };
+	concepts: { id: string; nombre: { es: string; en: string }; alias?: { es: string[]; en: string[] } }[];
+}
+
+/**
+ * Los conceptos de todas las asignaturas publicadas, para el buscador. Una asignatura que todavía
+ * no publica los suyos se salta.
+ */
+export async function getConceptIndexes(): Promise<ConceptIndex[]> {
+	const subjects = await getSubjects();
+	const indexes = await Promise.all(subjects.map((subject) => loadConceptIndex(subject)));
+	return indexes.filter((index): index is ConceptIndex => index !== null);
+}
+
+async function loadConceptIndex(subject: Subject): Promise<ConceptIndex | null> {
+	try {
+		const response = await fetch(`${subject.url}${CONCEPT_INDEX}`);
+		if (!response.ok) return null;
+		const index = await response.json();
+		return { slug: subject.slug, name: subject.name, concepts: index.concepts ?? [] };
 	} catch {
 		return null;
 	}
