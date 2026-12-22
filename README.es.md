@@ -12,7 +12,8 @@ Web: https://computer-science-practice.github.io
 - Lista las asignaturas publicadas, con enlace a cada una.
 - Muestra el equipo del proyecto en una ventana emergente (`/#equipo`), a la que enlazan
   también las asignaturas.
-- Tiene un buscador de conceptos que busca en las fichas de todas las asignaturas.
+- Tiene un buscador de conceptos que busca en las fichas de todas las asignaturas, con su página de
+  resultados (`/buscar/?q=…`).
 
 ## Cómo encuentra las asignaturas
 

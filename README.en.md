@@ -10,7 +10,8 @@ Website: https://computer-science-practice.github.io/en/
 - Introduces the project and how each subject is organised.
 - Lists the published subjects, with a link to each one.
 - Shows the project team in a pop-up window (`/#equipo`), which the subjects also link to.
-- Has a concept search that looks through the cards of every subject.
+- Has a concept search that looks through the cards of every subject, with its own results page
+  (`/en/buscar/?q=…`).
 
 ## How it finds the subjects
 
