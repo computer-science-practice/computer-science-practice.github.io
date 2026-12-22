@@ -12,6 +12,7 @@ Web: https://computer-science-practice.github.io
 - Lista las asignaturas publicadas, con enlace a cada una.
 - Muestra el equipo del proyecto en una ventana emergente (`/#equipo`), a la que enlazan
   también las asignaturas.
+- Tiene un buscador de conceptos que busca en las fichas de todas las asignaturas.
 
 ## Cómo encuentra las asignaturas
 
@@ -24,6 +25,10 @@ Cada asignatura vive en su propio repositorio de la organización. Al compilar, 
 
 Después las agrupa por materia, en el orden de `src/data/materias.json`. Al publicar una asignatura se
 añade a ese archivo; mientras no esté, sale en un grupo final, "Otras asignaturas".
+
+Para el buscador, lee también los conceptos que publica cada asignatura
+(`/<asignatura>/conceptos.json`) y los junta en `/conceptos.json`. Una asignatura que todavía no
+los publica no sale en el buscador.
 
 ## Estructura
 

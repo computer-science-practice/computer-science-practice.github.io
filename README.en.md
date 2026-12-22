@@ -10,6 +10,7 @@ Website: https://computer-science-practice.github.io/en/
 - Introduces the project and how each subject is organised.
 - Lists the published subjects, with a link to each one.
 - Shows the project team in a pop-up window (`/#equipo`), which the subjects also link to.
+- Has a concept search that looks through the cards of every subject.
 
 ## How it finds the subjects
 
@@ -22,6 +23,10 @@ Each subject lives in its own repository in the organisation. At build time, the
 
 It then groups them by area, in the order given in `src/data/materias.json`. When a subject is published
 it is added to that file; until then, it appears in a final group, "Other subjects".
+
+For the search, it also reads the concepts each subject publishes (`/<subject>/conceptos.json`)
+and puts them together in `/conceptos.json`. A subject that does not publish them yet is left out
+of the search.
 
 ## Structure
 
