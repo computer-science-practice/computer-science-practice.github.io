@@ -16,6 +16,10 @@
     "subjects": ["ingenieria-software"]
   },
   {
+    "name": { "es": "Redes", "en": "Networks" },
+    "subjects": ["redes-computadores"]
+  },
+  {
     "name": { "es": "Empresa", "en": "Business" },
     "subjects": ["organizaciones"]
   }
