@@ -21,6 +21,6 @@
   },
   {
     "name": { "es": "Empresa", "en": "Business" },
-    "subjects": ["creacion-empresas", "organizaciones"]
+    "subjects": ["organizaciones", "creacion-empresas"]
   }
 ]
