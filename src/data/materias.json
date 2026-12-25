@@ -9,7 +9,7 @@
   },
   {
     "name": { "es": "Bases de datos", "en": "Databases" },
-    "subjects": ["diseno-bases-datos"]
+    "subjects": ["bases-datos", "diseno-bases-datos"]
   },
   {
     "name": { "es": "Ingeniería del software", "en": "Software engineering" },
