@@ -17,7 +17,7 @@
   },
   {
     "name": { "es": "Redes", "en": "Networks" },
-    "subjects": ["redes-computadores"]
+    "subjects": ["redes-computadores", "seguridad-redes"]
   },
   {
     "name": { "es": "Empresa", "en": "Business" },
