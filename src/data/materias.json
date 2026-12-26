@@ -13,7 +13,7 @@
   },
   {
     "name": { "es": "Ingeniería del software", "en": "Software engineering" },
-    "subjects": ["ingenieria-software"]
+    "subjects": ["ingenieria-software", "diseno-software"]
   },
   {
     "name": { "es": "Redes", "en": "Networks" },
