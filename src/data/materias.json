@@ -1,7 +1,7 @@
 [
   {
     "name": { "es": "Matemáticas", "en": "Mathematics" },
-    "subjects": ["matematicas", "algebra", "calculo", "logica", "grafos"]
+    "subjects": ["matematicas", "algebra", "calculo", "estadistica", "logica", "grafos"]
   },
   {
     "name": { "es": "Programación", "en": "Programming" },
