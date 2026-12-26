@@ -20,7 +20,7 @@
     "subjects": ["redes-computadores", "seguridad-redes"]
   },
   {
-    "name": { "es": "Empresa", "en": "Business" },
-    "subjects": ["organizaciones", "creacion-empresas"]
+    "name": { "es": "Empresa y comunicación", "en": "Business and communication" },
+    "subjects": ["organizaciones", "creacion-empresas", "comunicacion-profesional"]
   }
 ]
