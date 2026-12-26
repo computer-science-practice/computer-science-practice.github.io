@@ -1,6 +1,6 @@
 ---
 // Portada: la misma plantilla para los dos idiomas; solo cambian los textos.
-import { PROJECT_NAME } from '@computer-science-practice/toolkit/project';
+import { PROJECT_NAME, SITE } from '@computer-science-practice/toolkit/project';
 import Base from '../layouts/Base.astro';
 import { texts, type Lang } from '../lib/i18n';
 import { getSubjectGroups } from '../lib/subjects';
@@ -30,6 +30,16 @@ const groups = await getSubjectGroups(lang);
 				<p class="subtitle">{t.hero.subtitle}</p>
 				<p class="lead">{t.hero.lead}</p>
 			</div>
+		</section>
+
+		<section id="itinerarios" class="container block" aria-labelledby="itinerarios-title">
+			<h2 id="itinerarios-title">{t.pathways.title}</h2>
+			<ul class="cards single">
+				<li class="card">
+					<h3><a href={`${SITE}/itinerarios/${lang === 'es' ? '' : `${lang}/`}`}>{t.pathways.link}</a></h3>
+					<p>{t.pathways.text}</p>
+				</li>
+			</ul>
 		</section>
 
 		<section id="asignaturas" class="container block" aria-labelledby="asignaturas-title">
@@ -141,6 +151,15 @@ const groups = await getSubjectGroups(lang);
 		border: 1px solid var(--border);
 		border-radius: var(--radius);
 		background: var(--surface);
+	}
+
+	.cards.single {
+		grid-template-columns: 1fr;
+	}
+
+	.card h3 {
+		margin: 0;
+		font-size: 1.1rem;
 	}
 
 	.card h4 {

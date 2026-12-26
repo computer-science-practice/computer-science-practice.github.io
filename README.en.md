@@ -8,6 +8,8 @@ Website: https://computer-science-practice.github.io/en/
 ## What it does
 
 - Introduces the project and how each subject is organised.
+- Links to [Pathways](https://github.com/computer-science-practice/itinerarios), with the study plans of
+  each university.
 - Lists the published subjects, with a link to each one.
 - Shows the project team in a pop-up window (`/#equipo`), which the subjects also link to.
 - Has a concept search that looks through the cards of every subject, with its own results page

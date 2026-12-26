@@ -9,6 +9,8 @@ Web: https://computer-science-practice.github.io
 ## Qué hace
 
 - Presenta el proyecto y cómo se organiza cada asignatura.
+- Enlaza a [Itinerarios](https://github.com/computer-science-practice/itinerarios), con los planes de estudio por
+  universidad.
 - Lista las asignaturas publicadas, con enlace a cada una.
 - Muestra el equipo del proyecto en una ventana emergente (`/#equipo`), a la que enlazan
   también las asignaturas.
