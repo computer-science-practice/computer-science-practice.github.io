@@ -8,6 +8,10 @@
     "subjects": ["fundamentos-programacion", "fundamentos-programacion-2", "programacion-orientada-objetos"]
   },
   {
+    "name": { "es": "Computadores", "en": "Computers" },
+    "subjects": ["fundamentos-computadores"]
+  },
+  {
     "name": { "es": "Bases de datos", "en": "Databases" },
     "subjects": ["bases-datos", "diseno-bases-datos"]
   },
