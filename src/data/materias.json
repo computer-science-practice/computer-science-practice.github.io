@@ -24,6 +24,10 @@
     "subjects": ["redes-computadores", "seguridad-redes"]
   },
   {
+    "name": { "es": "Inteligencia artificial", "en": "Artificial intelligence" },
+    "subjects": ["inteligencia-artificial"]
+  },
+  {
     "name": { "es": "Empresa y comunicación", "en": "Business and communication" },
     "subjects": ["organizaciones", "creacion-empresas", "comunicacion-profesional"]
   }
