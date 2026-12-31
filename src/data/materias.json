@@ -9,7 +9,7 @@
   },
   {
     "name": { "es": "Computadores", "en": "Computers" },
-    "subjects": ["fundamentos-fisicos", "fundamentos-computadores"]
+    "subjects": ["fundamentos-fisicos", "fundamentos-computadores", "estructura-computadores"]
   },
   {
     "name": { "es": "Bases de datos", "en": "Databases" },
